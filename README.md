@@ -11,10 +11,18 @@ built with Hazm NLP toolkit.
 - 10 samples per class
 
 ### Results
-- Accuracy: 66.7% (20/30)
-- Positive: 7/10
-- Negative: 7/10  
-- Neutral: 6/10
+
+| Model | Accuracy | Environment |
+|-------|----------|-------------|
+| Rule-based (Hazm) | 66.7% | CPU |
+| Multilingual DistilBERT | 36.7% | CPU |
+| ParsBERT | 63.3% | GPU (Colab) |
+
+### Key Findings
+- Rule-based approach outperforms multilingual model on CPU
+- ParsBERT is binary (positive/negative only — no neutral class)
+- Neutral class is the hardest to classify in Persian
+- Large Persian BERT models require GPU
 
 ### Tools
 - Python
@@ -27,8 +35,9 @@ descriptions without explicit sentiment markers —
 a key challenge for rule-based systems.
 
 ### Next Steps
-- Compare with ParsBERT (transformer-based model)
-- Expand dataset
+- Expand dataset to 100+ reviews
+- Fine-tune ParsBERT on 3-class dataset
+- Add neutral class to transformer model
 
 ### Author
 Gelareh Nazari
